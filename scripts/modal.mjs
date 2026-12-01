@@ -33,7 +33,7 @@ export function modal(country) {
     const callingCode = document.querySelector(".seven");
     const language = document.querySelector(".eight");
     const densityarea = document.querySelector(".nine");
-    const dialogimg = document.querySelector(".mydialog img");
+    const dialogimg = document.querySelector(".mydialogimg");
 
     // Check whether the country name needs correction
     const correctedName =
