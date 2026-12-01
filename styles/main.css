@@ -1,0 +1,265 @@
+:root {
+    --text-color: darkblue;
+    --header-color: rgb(241, 219, 147);
+    --header-font: Roboto;
+}
+
+
+/* Using the universal selector (*) to control the page layout. 
+This is very important and must be in all your css file*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header,
+footer {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: .3em
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    display: block;
+    font-family: Roboto;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+header {
+    background-color: var(--header-color);
+
+    img {
+        box-shadow: 0 4px 0px rgba(0, 0, 0, 0.1);
+    }
+
+    p {
+        display: block;
+        font-family: Roboto;
+        font-size: clamp(23px, 2vw, 30px);
+        color: var(--text-color);
+        font-weight: 600;
+    }
+
+    nav {
+
+        text-align: center;
+        max-width: 800px;
+        display: none;
+        padding: 3px;
+
+        a {
+            text-decoration: none;
+            color: var(--header-nav);
+            display: block;
+            font-family: Roboto;
+            padding-top: 1.5em;
+            color: var(--text-color);
+            border-bottom: 2px solid white;
+            font-size: clamp(20px, 1.0vw, 25px);
+            font-weight: 600;
+
+            &:hover {
+                cursor: pointer;
+                color: blue;
+
+            }
+        }
+
+
+    }
+
+    .wayfinding {
+        border-bottom: 3px solid darkblue;
+    }
+
+    .top {
+        display: flex;
+        align-items: center;
+    }
+
+    & #menu {
+        display: block;
+        font-size: 2.5rem;
+        background-color: white;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.1em 0.4rem;
+        color: var(--text-color);
+        position: absolute;
+        top: 13px;
+        right: 10px;
+        border: none;
+        font-family: Verdana, Geneva, Tahoma, sans-serif
+    }
+
+    /* When the button ≡ clicked Javascript makes it visible using temple.js code. 
+This code is very important to make the hamburger button interact with the html
+Here the nav element is connected to the temple.js code using the "show" keyword in the temple.js code */
+    nav.show {
+        display: block;
+    }
+
+
+    /* The button display "≡" before pressing */
+    #menu::before {
+        content: "≡";
+    }
+
+    /* The button after pressing */
+    #menu.show::before {
+        content: "X"
+    }
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 2px;
+}
+
+.welcome,
+.info {
+    text-align: center;
+    font-size: .8em;
+}
+
+.info {
+    margin-bottom: 30px;
+}
+
+.countries {
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+
+    div {
+        padding: 15px;
+        margin-bottom: 35px;
+        background-color: rgb(223, 237, 241);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 6px;
+        width: 80%;
+
+        &:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(8, 145, 178, 0.3);
+        }
+
+        h2 {
+            color: darkblue;
+            padding: 5px;
+        }
+
+        img {
+            width: 12em;
+            border-radius: 6px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        p {
+            padding: 5px;
+        }
+
+        button {
+            padding: 8px 16%;
+            font-size: 1.2em;
+            margin: 8px 5px;
+            font-weight: 600;
+            border: 1px solid darkblue;
+            border-radius: 6px;
+
+            &:hover {
+                cursor: pointer;
+                background-color: white;
+                color: var(--text-color);
+            }
+        }
+    }
+}
+
+section h2,
+section p {
+    text-align: center;
+}
+
+section p {
+    padding-bottom: 30px;
+}
+
+section h2 {
+    color: var(--text-color);
+}
+
+.mydialog {
+    font-family: Roboto;
+    text-align: center;
+    border: 1px solid var(--text-color);
+    border-radius: 8px;
+    /* margin: 0 auto; */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 30em;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: rgb(223, 237, 241);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+
+    h2 {
+        font-weight: 800;
+        color: var(--text-color);
+        padding: 10px
+    }
+
+    button {
+        padding: 5px 25px;
+        font-weight: 900;
+        font-size: 1.1em;
+        color: var(--text-color);
+        border: 1.5px solid var(--text-color);
+        border-radius: 6px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        margin-bottom: 20px;
+        box-shadow: 0 0 10px #aaa;
+    }
+
+
+    img {
+        width: 9em;
+        padding: 5px;
+    }
+
+    p {
+        padding: 5px 15px;
+    }
+
+    .eight {
+        padding-bottom: 25px;
+    }
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+
+footer {
+    background-color: var(--header-color);
+    text-align: center;
+    font-family: Roboto, sans-serif;
+    font-weight: 600;
+    font-size: .81em;
+    padding: 1.8em;
+    color:var(--text-color);
+}

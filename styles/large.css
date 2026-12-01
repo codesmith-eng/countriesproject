@@ -1,0 +1,66 @@
+@media screen and (min-width: 640px) {
+
+    /* YOu have to use nested css here because you used it in the main.css */
+    header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+
+        #menu {
+            display: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+
+            a {
+                border-bottom: none;
+                margin-top: -20px;
+                font-size: .8em;
+            }
+
+        }
+
+        p {
+            font-size: 23px;
+        }
+
+    }
+
+    .countries{
+        grid-template-columns: 1fr 1fr;
+        gap: 3em;
+    }
+
+
+    footer{
+        font-size: 1.1em;
+    }
+
+
+}
+
+
+@media screen and (min-width: 1000px) {
+    header {
+        p{
+            font-size: 28px;
+        }
+        nav {
+            justify-content: space-around;
+            a {
+                font-size: 1.2em;
+                margin-top: -25px;
+            }
+        }
+
+    }
+
+    .countries{
+        grid-template-columns: repeat(4, 1fr);
+        gap:.2em;
+    }
+
+
+}
