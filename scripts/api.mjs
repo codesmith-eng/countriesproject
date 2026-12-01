@@ -15,7 +15,7 @@ export async function getCountryData(url, htmlCountries) {
             //passing the html as parameter to the function that will display it on the webpage
             displayCountries(data, htmlCountries);
 
-            console.log(data);
+            // console.log(data);
         } else {    //if response from the server is not okay, throw error
             throw Error(await response.text());
         }
@@ -38,7 +38,7 @@ export async function getWorldBankData(url) {
             //passing the received data as parameter into the function that will display it on the html page
             //displayCountries(data);
 
-            console.log(data);
+            // console.log(data);
         } else {    //if response from the server is not okay, throw error
             throw Error(await response.text());
         }

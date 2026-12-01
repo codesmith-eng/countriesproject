@@ -18,7 +18,7 @@ export function displayCountries(data, htmlCountries) {
         .slice(0, 20)    // selects the first 20 countries.
         .forEach(country => {
 
-            console.log(country);
+            // console.log(country);
             // creating html element in the forEach loop
             let section = document.createElement("div");
             let img = document.createElement("img");
