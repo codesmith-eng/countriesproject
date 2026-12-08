@@ -1,6 +1,6 @@
 import { getCountryData } from "./api.mjs";
 import { button } from "./button.mjs";
-import { showFiltered, sortCountries, filterCountriesByName } from "./Filtering.mjs";
+import { showFiltered, sortCountries, filterCountriesByName } from "./filtering.mjs";
 import { allCountries } from "./allcountries.mjs";
 import { renderSavedCountries } from "./savedcountries.mjs";
 
