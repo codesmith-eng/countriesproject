@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Explorer | Country Information App</title>
+    <meta name="description"
+        content="Explore countries around the world with facts, flags, capitals, regions, and World Bank population and GDP data.">
+    <meta name="author" content="Moses Olagbami Ayobami">
+
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/large.css">
+
+    <!-- Main ES Module Entry Point -->
+    <script src="scripts/main.js" type="module"></script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="top">
+            <img src="images/global.webp" alt="global image" width="70">
+            <p>Country Explorer</p>
+        </div>
+        <button id="menu" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+        <nav class="hamb">
+            <a href="index.html">Higly Populated</a>
+            <a href="countries.html" class="wayfinding">All Countries</a>
+            <a href="savedcountries.html">Saved Countries</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>EXPLORE THE GLOBE</h1>
+        <p class="info">You can get information about all countries on our website</p>
+        <section>
+            <h2>EXPLORE ALL COUNTRIES IN THE WORLD</h2>
+            <p>Discover countries around the globe and learn about their flags, capitals, regions, and populations.</p>
+
+            <div class="the-form">
+                <form class="fill-form">
+
+                    <label for="countryname"></label>
+                    <input type="text" id="countryname" name="countryname" placeholder="🔍 Search Countries">
+
+
+                    <label for="region" class="sr-only">Filter by Region</label>
+                    <select name="region" id="region">
+                        <option value="all-region">
+                            All Regions
+                        </option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Africa">Africa</option>
+                        <option value="Oceania">Oceania</option>
+                        <option value="Americas">America</option>
+                        <option value="Polar">Polar</option>
+                        <option value="Antarctic Ocean">Antarctic Ocean</option>
+                        <option value="Antarctic">Antarctic</option>
+                    </select>
+
+
+                    <label for="sortCountries" class="sr-only">Sort Countries</label>
+                    <select name="sortCountries" id="sortCountries">
+                        <option value="" selected disabled>Sort Countries</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="population-desc">Population (Highest to Lowest)</option>
+                        <option value="population-asc">Population (Lowest to Highest)</option>
+                        <option value="area-desc">Area (Largest to Smallest)</option>
+                        <option value="area-asc">Area (Smallest to Largest)</option>
+                    </select>
+                </form>
+
+            </div>
+
+            <div class="allcountries">
+            </div>
+
+        </section>
+
+        <dialog class="mydialog">
+            <div class="dialogflex">
+                <div class="upper">
+                    <h2 class="country-name"></h2>
+                    <!-- Javascript removed this image and replace it with the on on the world api data -->
+                    <img src="images/global.webp" alt="Country flag" class="country-image">
+                </div>
+                <div class="middle">
+                    <button class="save-big">☆ Save</button>
+                    <button class="button-big">X</button>
+                </div>
+            </div>
+            <div class="lower">
+                <div class="lowerone">
+                    <p class="one"></p>
+                    <p class="two"></p>
+                    <p class="three"></p>
+                </div>
+                <div class="lowertwo">
+                    <p class="nine"></p>
+                    <p class="four"></p>
+                    <p class="five"></p>
+                </div>
+                <div>
+                    <p class="six"></p>
+                    <p class="seven"></p>
+                    <p class="eight"></p>
+                </div>
+                <div class="lowerthree">
+                    <p class="ten"></p>
+                    <p class="eleven"></p>
+                    <p class="twelve"></p>
+                </div>
+            </div>
+            <button class="button-small">X</button>
+            <button class="save-small">☆ Save</button>
+
+        </dialog>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Country Information App | Learn | Explore | Discover</p>
+    </footer>
+</body>
+
+</html>

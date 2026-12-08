@@ -1,4 +1,7 @@
+
+
 /* This module handles buttons */
+
 
 //This function handles the hamburger button
 export function button(navigation, pressbtn) {

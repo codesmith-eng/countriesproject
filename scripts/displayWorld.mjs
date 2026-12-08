@@ -8,7 +8,7 @@ export function displayCountries(data, htmlCountries) {
 
     // Country name corrections
     const countryNameCorrections = {
-        "Congo (Democratic Republic of the)": "Congo",
+        "Congo (Democratic Republic of the)": "Democratic Republic of the Congo",
         "Iran (Islamic Republic of)": "Iran",
     };
 
@@ -18,7 +18,6 @@ export function displayCountries(data, htmlCountries) {
         .slice(0, 20)    // selects the first 20 countries.
         .forEach(country => {
 
-            // console.log(country);
             // creating html element in the forEach loop
             let section = document.createElement("div");
             let img = document.createElement("img");
@@ -31,16 +30,16 @@ export function displayCountries(data, htmlCountries) {
             // Check whether the country name needs correction
             const correctedName =
                 countryNameCorrections[country.name] ?? country.name ?? "N/A";
-        
+
 
             // attaching the html element to the array elements
 
             // Display the corrected name in uppercase
-            name.textContent = correctedName.toUpperCase();
-
-            capital.textContent = `Capital: ${country.capital ?? "N/A"}`;    // ?? "N/A" mean if the requested value is null or undefined put N/A
-            region.textContent = `Region: ${country.region ?? "N/A"}`;
-            population.textContent = `Population: ${country.population ?? "N/A"}`;
+            // ?? "N/A" mean if the requested value is null or undefined put N/A
+            name.innerHTML = `<strong>${correctedName.toUpperCase() ?? "N/A"}</strong>`;
+            capital.innerHTML = `<strong>Capital:</strong> ${country.capital ?? "N/A"}`;
+            region.innerHTML = `<strong>Region:</strong> ${country.region ?? "N/A"}`;
+            population.innerHTML = `<strong>Population:</strong> ${country.population ?? "N/A"}`;
             seemore.textContent = "See More";
 
             seemore.addEventListener("click", () => modal(country));    //modal function was called and the parameter was passed

@@ -28,13 +28,18 @@
 
     }
 
-    .countries{
+    .mydialog {
+        width: 50%;
+    }
+
+    .countries,
+    .allcountries {
         grid-template-columns: 1fr 1fr;
         gap: 3em;
     }
 
 
-    footer{
+    footer {
         font-size: 1.1em;
     }
 
@@ -44,11 +49,13 @@
 
 @media screen and (min-width: 1000px) {
     header {
-        p{
+        p {
             font-size: 28px;
         }
+
         nav {
             justify-content: space-around;
+
             a {
                 font-size: 1.2em;
                 margin-top: -25px;
@@ -57,9 +64,111 @@
 
     }
 
-    .countries{
+    .countries,
+    .allcountries {
         grid-template-columns: repeat(4, 1fr);
-        gap:.2em;
+        gap: .2em;
+    }
+
+    .mydialog {
+        position: fixed;
+        top: 84%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        height: 255px;
+        max-width: 1200px;
+
+        .upper {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 0;
+            justify-content: start;
+            background-color: rgb(199, 199, 211);
+            grid-template-areas:
+                "name" "image"
+
+
+        }
+
+        .button-small {
+            display: none;
+        }
+
+        .country-name {
+            grid-area: name;
+            margin-bottom: -80px;
+            font-size: 1.4em;
+            justify-self: start;
+            margin-left: 150px;
+        }
+
+        .country-image {
+            grid-area: image;
+            margin-left: 20px;
+            width: 120px;
+            border-radius: 20px;
+        }
+
+        .lower {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding-top: 15px;
+
+            .lowerone,
+            .lowertwo {
+                border-right: 2px solid blue;
+            }
+
+            .lowerthree {
+                border-left: 2px solid blue;
+            }
+        }
+
+        .button-big {
+            display: block;
+            font-size: 1.6em;
+            padding: 9px 2em;
+            margin: 2px 20px
+        }
+
+        .dialogflex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgb(199, 199, 211);
+
+        }
+
+        .save-small {
+            display: none;
+        }
+
+        .save-big {
+            display: block;
+            align-self: center;
+            margin-bottom: -1px;
+            padding: 13px 28px;
+        }
+
+        .middle {
+            display: flex;
+
+        }
+    }
+
+    .fill-form {
+        display: flex;
+        
+
+        input {
+            width: 100%;
+        }
+
+        select {
+            width: 50%;
+        }
     }
 
 
