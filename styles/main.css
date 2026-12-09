@@ -398,9 +398,9 @@ button {
         box-shadow 0.3s ease;
 }
 
-.countries button:hover,
-.allcountries button:hover,
-.save button:hover {
+
+
+.save button:hover, h1:hover, h2:hover {
     transform: scale(1.04);
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
 }

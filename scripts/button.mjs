@@ -9,7 +9,7 @@ export function button(navigation, pressbtn) {
         navigation.classList.toggle("show");
         pressbtn.classList.toggle("show");
 
-        // const isOpen = navigation.classList.contains("show");
-        // pressbtn.setAttribute("aria-expanded", isOpen);
+        const isOpen = navigation.classList.contains("show");
+        pressbtn.setAttribute("aria-expanded", isOpen);
     });
 };
