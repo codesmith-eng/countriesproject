@@ -87,7 +87,7 @@
             justify-content: start;
             background-color: rgb(199, 199, 211);
             grid-template-areas:
-                "name" "image"
+                "name" "image";
 
 
         }

@@ -22,6 +22,8 @@ export function getSavedCountries() {
     }
 }
 
+
+
 // Check if a country is ALREADY inside our saved list
 export function isCountrySaved(country) {
     // Get the current saved list

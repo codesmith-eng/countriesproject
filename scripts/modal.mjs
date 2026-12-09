@@ -13,7 +13,7 @@ function updateSaveButtonsText(country) {
     const alreadySaved = country ? isCountrySaved(country) : false;
 
     // Change the label so the user knows if it's saved or not
-    const buttonText = alreadySaved ? "★ Saved" : "☆ Save";
+    const buttonText = alreadySaved ? "★ SAVED" : "☆ SAVE";
 
     if (saveBigBtn) {
         saveBigBtn.textContent = buttonText;
@@ -59,6 +59,7 @@ function setupModalButtons(dialogbox) {
             // If it's already saved, remove it; otherwise, save it to localStorage!
             if (isCountrySaved(activeCountry)) {
                 removeCountryFromStorage(activeCountry);
+                updateSaveButtonsText(activeCountry);
             } else {
                 saveCountryFromModal(activeCountry);
             }
