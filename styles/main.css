@@ -129,7 +129,7 @@ h1 {
     grid-template-columns: 1fr;
     place-items: center;
 
-    > div {
+    >div {
         padding: 15px;
         margin-bottom: 35px;
         background-color: rgb(223, 237, 241);
@@ -328,42 +328,43 @@ section h2 {
 }
 
 /* 2. SUBTLE LEFT CARD FLIP & RETURN TO FRONT */
-.countries > div,
-.allcountries > div,
-.save > div {
+.countries>div,
+.allcountries>div,
+.save>div {
     animation: cardEntrance 0.6s ease backwards;
     transform: perspective(1000px) rotateY(0deg) translateY(0);
     transform-style: preserve-3d;
+    will-change: transform;
     transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.4s ease,
-        background-color 0.4s ease;
+        transform 0.35s ease-out,
+        box-shadow 0.35s ease-out,
+        background-color 0.35s ease-out;
 }
 
-.countries > div:nth-child(2),
-.allcountries > div:nth-child(2),
-.save > div:nth-child(2) {
+.countries>div:nth-child(2),
+.allcountries>div:nth-child(2),
+.save>div:nth-child(2) {
     animation-delay: 0.1s;
 }
 
-.countries > div:nth-child(3),
-.allcountries > div:nth-child(3),
-.save > div:nth-child(3) {
+.countries>div:nth-child(3),
+.allcountries>div:nth-child(3),
+.save>div:nth-child(3) {
     animation-delay: 0.2s;
 }
 
-.countries > div:nth-child(4),
-.allcountries > div:nth-child(4),
-.save > div:nth-child(4) {
+.countries>div:nth-child(4),
+.allcountries>div:nth-child(4),
+.save>div:nth-child(4) {
     animation-delay: 0.3s;
 }
 
 /* Slight left rotation (-12deg) on hover, returning smoothly to 0deg on mouse leave */
-.countries > div:hover,
-.allcountries > div:hover,
-.save > div:hover {
-    transform: perspective(1000px) rotateY(-12deg) translateY(-6px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+.countries>div:hover,
+.allcountries>div:hover,
+.save>div:hover {
+    transform: perspective(1000px) rotateY(-12deg) translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
     background-color: rgb(210, 232, 240);
 }
 
@@ -374,25 +375,31 @@ section h2 {
     transition: transform 0.4s ease;
 }
 
-.countries > div:hover img,
-.allcountries > div:hover img,
-.save > div:hover img {
+.countries>div:hover img,
+.allcountries>div:hover img,
+.save>div:hover img {
     transform: scale(1.06);
 }
 
-button {
+
+/* Steady button hover so "See More" never shakes */
+.countries button,
+.allcountries button,
+.save button {
+    will-change: background-color, color, box-shadow;
     transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .countries button:hover,
 .allcountries button:hover,
 .save button:hover {
-    transform: scale(1.04);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    transform: none;
+    background-color: white;
+    color: var(--text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 h1:hover,
